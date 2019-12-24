@@ -19,3 +19,5 @@
 补充信息: Soup的数据库需要utf-8支持, 我在页面输入中文, 每次都显示保存成功, 但是重新读取又变成了"???", 对了, 记住创建的对应的rds实例的security group, 添加一个inbound规则, tcp/3306/, 可以选择任意ip或限制为自己的ip, 这样可以命令行登录数据库. 尽管我按照[AmazonRDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithParamGroups.html)文档去修改了parametergroup, 把charset相关的选项都设置成了ut8mb4, 然后reboot rds, 或是登录rds(mysql -H <rds-address> -u <your-username> -p <your-password>)去ALTER database, 都不能成功保存或显示中文. 明明是utf8字符, mysql还是会warn我是invalid string value. 最后的最后, 找到了这个[答案](https://stackoverflow.com/a/42264486)每张表去修改, 终于能够成功保存中文字符了(虽然具体原理还不明白).
 
 之后有空再补充一下用AWS Simple Email Service好了.(django-ses是一个使用 AWS SES的 email backend, 我试了一下, 似乎不如直接在AWS SES上设置SMTP的账户和密码方便), 因此那样可以直接按Django的mail设置使用EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, EMAIL_USE_TLS, 不用额外多一道工序. 不过初始阶段只能在沙盒模式下运行, 发送邮件到验证过的邮箱地址.
+
+关于Debugging, 我在eb的文档里找到了[Aws X-ray](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-configuration-debugging.html), 不过不知道好不好用.
